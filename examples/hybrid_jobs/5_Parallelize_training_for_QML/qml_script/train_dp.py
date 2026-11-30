@@ -3,9 +3,9 @@ import os
 
 import numpy as np
 
-# Import SMDataParallel PyTorch Modules
-import smdistributed.dataparallel.torch.distributed as dist
+# PyTorch native distributed data parallel
 import torch
+import torch.distributed as dist
 import torch.nn.functional as F
 
 # Dataset
@@ -13,8 +13,8 @@ from qml_script.helper_funs import get_device, sonar_dataset
 
 # Network definition
 from qml_script.model import DressedQNN
-from smdistributed.dataparallel.torch.parallel.distributed import DistributedDataParallel as DDP
 from torch import optim
+from torch.nn.parallel import DistributedDataParallel as DDP
 from torch.optim.lr_scheduler import StepLR
 
 from braket.jobs import save_job_result
@@ -44,13 +44,14 @@ def main():
     np.random.seed(seed)
 
     # DP setup ##########
-    dist.init_process_group()
+    backend = "nccl" if torch.cuda.is_available() else "gloo"
+    dist.init_process_group(backend=backend, init_method="env://")
     dp_info = {
         "world_size": dist.get_world_size(),
         "rank": dist.get_rank(),
-        "local_rank": dist.get_local_rank(),
+        "local_rank": int(os.environ.get("LOCAL_RANK", "0")),
     }
-    batch_size //= dp_info["world_size"] // 8
+    batch_size //= dp_info["world_size"]
     batch_size = max(batch_size, 1)
     print("dp_info: ", dp_info)
 
@@ -68,7 +69,7 @@ def main():
         batch_size=batch_size,
         shuffle=False,
         num_workers=0,
-        pin_memory=True,
+        pin_memory=torch.cuda.is_available(),
         sampler=train_sampler,
     )
 
@@ -76,18 +77,20 @@ def main():
     qc_dev = get_device(nwires, qc_dev_string)
     qc_dev_name = qc_dev.name
 
-    device = torch.device("cuda") if qc_dev_name == "lightning.gpu" else torch.device("cpu")
-
-    model = DressedQNN(qc_dev).to(device)
-    model = DDP(model)
-    torch.cuda.set_device(dp_info["local_rank"])
-    model.cuda(dp_info["local_rank"])
+    if qc_dev_name == "lightning.gpu":
+        torch.cuda.set_device(dp_info["local_rank"])
+        device = torch.device(f"cuda:{dp_info['local_rank']}")
+        model = DDP(DressedQNN(qc_dev).to(device), device_ids=[dp_info["local_rank"]])
+    else:
+        device = torch.device("cpu")
+        model = DDP(DressedQNN(qc_dev).to(device))
 
     optimizer = optim.Adam(model.parameters(), lr=lr)
     scheduler = StepLR(optimizer, step_size=1, gamma=gamma)
 
     # Optimization ##########
     for epoch in range(1, epochs + 1):
+        train_sampler.set_epoch(epoch)
         loss_before = train(dp_info, model, device, train_loader, optimizer, epoch)
         scheduler.step()
 
@@ -99,10 +102,16 @@ def main():
                 iteration_number=epoch,
             )
 
+        # Sync all ranks at the end of each epoch so rank-0-only work
+        # (logging, saving) doesn't desync the next iteration's all-reduce.
+        dist.barrier()
+
     if dp_info["rank"] == 0:
         print("Training Finished!!")
         torch.save(model.state_dict(), f"{output_dir}/test_local.pt")
         save_job_result({"last loss": float(loss_before.detach().cpu())})
+
+    dist.destroy_process_group()
 
 
 def train(dp_info, model, device, train_loader, optimizer, epoch):
