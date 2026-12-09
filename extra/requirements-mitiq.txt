@@ -1,12 +1,12 @@
 amazon-braket-default-simulator==1.43.2
-amazon-braket-schemas==1.33.0.post0
+amazon-braket-schemas==1.33.1
 amazon-braket-sdk==1.128.2
 awscli==1.46.3
-boto3==1.44.13
-botocore==1.44.13
+boto3==1.44.19
+botocore==1.44.19
 cirq-ionq
 matplotlib==3.11.2
 matplotlib-venn==1.1.2
 mitiq==1.1.0
 pennylane==0.45.1
-qiskit-braket-provider==0.30.0
+qiskit-braket-provider==0.30.1
