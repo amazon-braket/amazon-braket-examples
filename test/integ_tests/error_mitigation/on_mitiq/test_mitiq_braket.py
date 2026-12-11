@@ -36,9 +36,9 @@ from tools.mitigation_tools import (
 )
 from tools.noise_models import qd_readout, qd_readout_2
 
+from braket.aws import AwsDevice, AwsSession
 from braket.circuits import Circuit
 from braket.circuits.observables import Z
-from braket.aws import AwsDevice, AwsSession
 from braket.device_schema import DeviceActionType
 from braket.devices import LocalSimulator
 
@@ -114,6 +114,7 @@ class TestUserAgent:
         device.aws_session.add_braket_user_agent.assert_called_once_with(
             f"mitiq-braket-tools/mitiq-{mitiq.__version__}"
         )
+
 
 @pytest.mark.mitiq
 class TestMeasurement(unittest.TestCase):
