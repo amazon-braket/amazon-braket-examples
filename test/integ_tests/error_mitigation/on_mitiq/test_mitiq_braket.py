@@ -135,7 +135,6 @@ class TestMeasurement(unittest.TestCase):
         # print('second order correction')
 
     def test_sparse_readout(self):
-
         device = qd_readout
         dist = get_twirled_readout_dist([0, 1], n_twirls=10, shots=100000, device=device)
         sparse = SparseReadoutMitigation(dist)
