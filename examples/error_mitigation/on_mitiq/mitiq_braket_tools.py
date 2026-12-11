@@ -49,7 +49,8 @@ def braket_measurement_executor(
 
     """
     if hasattr(device, "aws_session"):
-        device.aws_session.add_braket_user_agent = f"mitiq-braket-tools/mitiq-{mitiq.__version__}"
+        device.aws_session.add_braket_user_agent(f"mitiq-braket-tools/mitiq-{mitiq.__version__}")
+
     for action in device.properties.action:
         if "PROGRAM_SET" in action.name and batch_if_possible:
             max_programs = device.properties.action[action].maximumExecutables
@@ -85,7 +86,7 @@ def braket_expectation_executor(
         return result.values[0]
 
     if hasattr(device, "aws_session"):
-        device.aws_session.add_braket_user_agent = f"mitiq-braket-tools/mitiq-{mitiq.__version__}"
+        device.aws_session.add_braket_user_agent(f"mitiq-braket-tools/mitiq-{mitiq.__version__}")
 
     for action in device.properties.action:
         if "PROGRAM_SET" in action.name and batch_if_possible:

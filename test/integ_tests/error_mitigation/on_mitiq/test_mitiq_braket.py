@@ -1,6 +1,7 @@
 import os
 import sys
 import unittest
+from unittest.mock import MagicMock
 
 sys.path.append(
     os.path.abspath(
@@ -24,12 +25,21 @@ sys.path.append(
     )
 )
 
+import numpy as np
 import pytest
+from tools.mitigation_tools import (
+    SparseReadoutMitigation,
+    apply_readout_twirl,
+    bit_mul_distribution,
+    build_inverse_quasi_distribution,
+    get_twirled_readout_dist,
+)
 from tools.noise_models import qd_readout, qd_readout_2
 
-from braket.aws import AwsDevice
 from braket.circuits import Circuit
 from braket.circuits.observables import Z
+from braket.aws import AwsDevice, AwsSession
+from braket.device_schema import DeviceActionType
 from braket.devices import LocalSimulator
 
 
@@ -43,59 +53,72 @@ class TestExecutors(unittest.TestCase):
         )
 
         """Test all braket executors"""
-
-        # Create simple test circuit
         circuit = Circuit().h(0).cnot(0, 1)
         device = LocalSimulator()
 
-        # Test measurement executor
         meas_executor = braket_measurement_executor(device, shots=10000, verbatim=False)
         meas_result = meas_executor.evaluate(circuit, observable=Observable(PauliString("ZZ")))
-        print(f"Measurement executor: {meas_result}")
-
-        # Test expectation executor
         exp_executor = braket_expectation_executor(device, Z(0) @ Z(1), shots=10000, verbatim=False)
         exp_result = exp_executor.evaluate(circuit)
-        print(f"Expectation executor: {exp_result}")
         assert abs(exp_result[0] - meas_result[0]) < 0.03
 
-    @unittest.skip("api")
-    def test_batch(self):
+
+def _mock_device(program_set: bool, max_executables: int = 10) -> MagicMock:
+    """Mock AwsDevice-like device exposing an aws_session and device properties."""
+    device = MagicMock(spec=AwsDevice)
+    device.aws_session = MagicMock(spec=AwsSession)
+    action = {DeviceActionType.OPENQASM: MagicMock()}
+    if program_set:
+        action[DeviceActionType.OPENQASM_PROGRAM_SET] = MagicMock(
+            maximumExecutables=max_executables
+        )
+    device.properties.action = action
+    return device
+
+
+@pytest.mark.mitiq
+class TestExecutorBatching:
+    @pytest.mark.parametrize("program_set", [True, False])
+    def test_can_batch_matches_program_set_support(self, program_set):
         from mitiq_braket_tools import (
             braket_expectation_executor,
             braket_measurement_executor,
         )
 
-        device = LocalSimulator()
-        print(device.properties.action)
-        # counts_executor = braket_counts_executor(device, shots=100, verbatim=False)
+        device = _mock_device(program_set, max_executables=7)
         meas_executor = braket_measurement_executor(device, shots=100, verbatim=False)
         exp_executor = braket_expectation_executor(device, Z(0) @ Z(1), shots=100, verbatim=False)
-        # assert counts_executor.can_batch
-        assert meas_executor.can_batch
-        assert exp_executor.can_batch
+        assert meas_executor.can_batch is program_set
+        assert exp_executor.can_batch is program_set
+        if program_set:
+            assert meas_executor._max_batch_size == 7
+            assert exp_executor._max_batch_size == 7
 
-        new_device = AwsDevice("arn:aws:braket:us-east-1::device/qpu/ionq/Forte-1")
-        # Create a copy of actions without PROGRAM_SET support
-        meas_executor = braket_measurement_executor(new_device, shots=100, verbatim=False)
-        exp_executor = braket_expectation_executor(
-            new_device, Z(0) @ Z(1), shots=100, verbatim=False
+
+@pytest.mark.mitiq
+class TestUserAgent:
+    @pytest.mark.parametrize("program_set", [True, False])
+    @pytest.mark.parametrize("executor_name", ["measurement", "expectation"])
+    def test_user_agent_added(self, executor_name, program_set):
+        import mitiq
+        from mitiq_braket_tools import (
+            braket_expectation_executor,
+            braket_measurement_executor,
         )
-        # assert counts_executor.can_batch
-        assert not meas_executor.can_batch
-        assert not exp_executor.can_batch
 
+        device = _mock_device(program_set)
+        if executor_name == "measurement":
+            braket_measurement_executor(device, shots=100, verbatim=False)
+        else:
+            braket_expectation_executor(device, Z(0), shots=100, verbatim=False)
+        device.aws_session.add_braket_user_agent.assert_called_once_with(
+            f"mitiq-braket-tools/mitiq-{mitiq.__version__}"
+        )
 
 @pytest.mark.mitiq
 class TestMeasurement(unittest.TestCase):
     def test_rem_inverse(self):
         device = qd_readout_2
-        from tools.mitigation_tools import (
-            bit_mul_distribution,
-            build_inverse_quasi_distribution,
-            get_twirled_readout_dist,
-        )
-
         ref_dist = get_twirled_readout_dist([1, 2, 3], n_twirls=10, shots=10000, device=device)
         validation = get_twirled_readout_dist([1, 2, 3], n_twirls=10, shots=10000, device=device)
 
@@ -111,12 +134,6 @@ class TestMeasurement(unittest.TestCase):
         # print('second order correction')
 
     def test_sparse_readout(self):
-        import numpy as np
-        from tools.mitigation_tools import (
-            SparseReadoutMitigation,
-            apply_readout_twirl,
-            get_twirled_readout_dist,
-        )
 
         device = qd_readout
         dist = get_twirled_readout_dist([0, 1], n_twirls=10, shots=100000, device=device)
@@ -135,7 +152,3 @@ class TestMeasurement(unittest.TestCase):
                 paulis[n],
             )
             print(sparse.process_single(res, n, "ZI", paulis))
-
-
-if __name__ == "__main__":
-    unittest.main()
