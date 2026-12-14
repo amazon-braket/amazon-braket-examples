@@ -93,6 +93,10 @@ Welcome to the primary repository for Amazon Braket examples and tutorials. Lear
 
   This tutorial demonstrates how to use the OpenQASM 3 barrier statement on Amazon Braket to prevent compiler optimization across barrier boundaries. You will learn how barriers work, when to use them for preserving circuit structure, and how to apply them with both OpenQASM programs and the Braket SDK. The tutorial includes practical examples running on Rigetti and IQM Garnet QPUs, comparing circuits with and without barriers, and demonstrates mirror benchmarking as a real-world use case for measuring device fidelity.
 
+-  [**Implementing a custom local simulator with quimb**](examples/braket_features/Implementing_a_Custom_Local_Simulator_with_quimb.ipynb) [(CLS)](#index_CLS)<a name="CLS"></a>
+
+  Implement a quimb tensor-network backend for the Braket LocalSimulator, then run a circuit to compute exact results and sample measurement outcomes.
+
 -  [**Getting started with Amazon Braket program sets**](examples/braket_features/program_sets/01_Getting_started_with_program_sets.ipynb) [(GSPrS)](#index_GSPrS)<a name="GSPrS"></a>
 
   Amazon Braket's program sets feature enables efficient batch processing of quantum computations by allowing multiple quantum circuits to be executed together. The feature provides various ways to combine circuits, parameters, and observables through methods like `CircuitBinding`, `product()`, and `zip()`, making it particularly useful for variational algorithms and parameter sweeps. Program sets can significantly reduce overhead and costs compared to running individual quantum tasks, while maintaining the same computational results.
@@ -171,6 +175,10 @@ Welcome to the primary repository for Amazon Braket examples and tutorials. Lear
 -  [**Advanced OpenQASM programs using the Local Simulator**](examples/braket_features/Simulating_Advanced_OpenQASM_Programs_with_the_Local_Simulator.ipynb) [(AOQLS)](#index_AOQLS)<a name="AOQLS"></a>
 
   This notebook serves as a reference of OpenQASM features supported by Braket with the LocalSimulator.
+
+-  [**Implementing a custom local simulator with quimb**](examples/braket_features/Implementing_a_Custom_Local_Simulator_with_quimb.ipynb) [(CLS)](#index_CLS)
+
+  Implement a quimb tensor-network backend for the Braket LocalSimulator, then run a circuit to compute exact results and sample measurement outcomes.
 
 -  [**Running on Local Simulator**](examples/analog_hamiltonian_simulation/05_Running_Analog_Hamiltonian_Simulation_with_local_simulator.ipynb) [(RLS)](#index_RLS)<a name="RLS"></a>
 
@@ -613,7 +621,7 @@ Welcome to the primary repository for Amazon Braket examples and tutorials. Lear
  | atoms      |  [NQD](#NQD), [GSAHS](#GSAHS), [GSA](#GSA), [OPRS](#OPRS), [PTA](#PTA), [MIS](#MIS), [SPL](#SPL), [SLGRA](#SLGRA), [MWIS](#MWIS)| <br>
  | barrier    |  [Barrier](#Barrier)<a name="index_Barrier"></a>| <br>
  | beginner   |  [GS](#GS)<a name="index_GS"></a>| <br>
- | bell       |  [GS](#GS), [RQCQ](#RQCQ)<a name="index_RQCQ"></a>, [GSOQ](#GSOQ)<a name="index_GSOQ"></a>, [Barrier](#Barrier), [NQD](#NQD), [NGC](#NGC)<a name="index_NGC"></a>, [BPPR](#BPPR)<a name="index_BPPR"></a>, [GSCQ](#GSCQ)<a name="index_GSCQ"></a>, [HCQJ](#HCQJ)<a name="index_HCQJ"></a>, [HNDC](#HNDC)<a name="index_HNDC"></a>| <br>
+ | bell       |  [GS](#GS), [RQCQ](#RQCQ)<a name="index_RQCQ"></a>, [GSOQ](#GSOQ)<a name="index_GSOQ"></a>, [Barrier](#Barrier), [CLS](#CLS)<a name="index_CLS"></a>, [NQD](#NQD), [NGC](#NGC)<a name="index_NGC"></a>, [BPPR](#BPPR)<a name="index_BPPR"></a>, [GSCQ](#GSCQ)<a name="index_GSCQ"></a>, [HCQJ](#HCQJ)<a name="index_HCQJ"></a>, [HNDC](#HNDC)<a name="index_HNDC"></a>| <br>
  | benchmarking |  [Barrier](#Barrier)| <br>
  | calibration |  [NM](#NM)<a name="index_NM"></a>, [AQQD](#AQQD), [NGC](#NGC), [LEmu](#LEmu)<a name="index_LEmu"></a>| <br>
  | chemistry  |  [VQEChem](#VQEChem)<a name="index_VQEChem"></a>, [HGV](#HGV)<a name="index_HGV"></a>| <br>
@@ -648,14 +656,14 @@ Welcome to the primary repository for Amazon Braket examples and tutorials. Lear
  | native gates |  [VC](#VC), [IQMNG](#IQMNG), [IonNG](#IonNG), [LEmu](#LEmu), [NGPQis](#NGPQis)| <br>
  | noise      |  [GSOQ](#GSOQ), [RNG](#RNG), [SN](#SN), [NM](#NM), [NM](#NM), [NQD](#NQD), [SNCP](#SNCP), [LEmu](#LEmu), [ZNEm](#ZNEm), [EmuQis](#EmuQis)| <br>
  | open quantum systems |  [GSOQ](#GSOQ), [SN](#SN), [SNCP](#SNCP), [OQSDC](#OQSDC)| <br>
- | openqasm   |  [GSOQ](#GSOQ), [Barrier](#Barrier), [AOQLS](#AOQLS)<a name="index_AOQLS"></a>, [DCOQ3](#DCOQ3), [TQCBr](#TQCBr)| <br>
+ | openqasm   |  [GSOQ](#GSOQ), [Barrier](#Barrier), [AOQLS](#AOQLS)<a name="index_AOQLS"></a>, [CLS](#CLS), [DCOQ3](#DCOQ3), [TQCBr](#TQCBr)| <br>
  | optimization |  [QNES](#QNES), [GOQ](#GOQ), [MIS](#MIS), [MWIS](#MWIS), [MEOQis](#MEOQis)| <br>
  | optimizers |  [QAOA](#QAOA), [QHJP](#QHJP), [QNES](#QNES), [GOQ](#GOQ), [HGV](#HGV), [SNCP](#SNCP), [MEOQis](#MEOQis)| <br>
  | parallel   |  [CGPPL](#CGPPL), [SQPG](#SQPG), [PSG](#PSG), [DSVSG](#DSVSG)| <br>
  | pauli operators |  [GSPrS](#GSPrS), [EVPrS](#EVPrS)| <br>
  | pennylane  |  [GSHJ](#GSHJ), [QHJP](#QHJP), [BYOC](#BYOC), [ESHJ](#ESHJ), [PTQML](#PTQML), [QNES](#QNES), [CHJS](#CHJS), [CPL](#CPL), [CGPPL](#CGPPL), [GOQ](#GOQ), [HGV](#HGV), [SNCP](#SNCP), [TRU](#TRU), [AGC](#AGC), [SPL](#SPL)| <br>
  | physics    |  [VQETFIM](#VQETFIM), [SLGRA](#SLGRA)| <br>
- | pragma     |  [GSOQ](#GSOQ), [AOQLS](#AOQLS)| <br>
+ | pragma     |  [GSOQ](#GSOQ), [AOQLS](#AOQLS), [CLS](#CLS)| <br>
  | primitives |  [BNPQis](#BNPQis)| <br>
  | program sets |  [GSPrS](#GSPrS), [EVPrS](#EVPrS)| <br>
  | pulse      |  [BE](#BE), [NGC](#NGC), [BPPR](#BPPR), [BSQG](#BSQG), [SPL](#SPL)| <br>
@@ -664,6 +672,7 @@ Welcome to the primary repository for Amazon Braket examples and tutorials. Lear
  | qiskit     |  [Qis](#Qis)<a name="index_Qis"></a>, [DCQis](#DCQis)<a name="index_DCQis"></a>, [EmuQis](#EmuQis), [GSm](#GSm), [ZNEm](#ZNEm), [AQEMW](#AQEMW), [CBQBP](#CBQBP), [OvQBP](#OvQBP), [VQEQBP](#VQEQBP)<a name="index_VQEQBP"></a>, [HJQis](#HJQis), [MEOQis](#MEOQis), [NGPQis](#NGPQis), [TQCBr](#TQCBr), [BNPQis](#BNPQis)| <br>
  | qml        |  [QMLHJ](#QMLHJ)| <br>
  | qpe        |  [QPE](#QPE)<a name="index_QPE"></a>| <br>
+ | quimb      |  [CLS](#CLS)| <br>
  | rem        |  [EMWm](#EMWm), [AQEMW](#AQEMW)| <br>
  | reset      |  [GSDCI](#GSDCI), [DCC](#DCC), [HNDC](#HNDC)| <br>
  | result type |  [AGRT](#AGRT)| <br>
@@ -674,7 +683,7 @@ Welcome to the primary repository for Amazon Braket examples and tutorials. Lear
  | sampler    |  [BNPQis](#BNPQis)| <br>
  | shots      |  [GSPrS](#GSPrS)| <br>
  | simons     |  [Simon](#Simon)<a name="index_Simon"></a>| <br>
- | simulators |  [RQCS](#RQCS), [AOQLS](#AOQLS), [SN](#SN)| <br>
+ | simulators |  [RQCS](#RQCS), [AOQLS](#AOQLS), [CLS](#CLS), [SN](#SN)| <br>
  | subroutine |  [Grover](#Grover), [QAA](#QAA), [QFT](#QFT), [QPE](#QPE), [AOQLS](#AOQLS), [IonNG](#IonNG)| <br>
  | superdense |  [SC](#SC)| <br>
  | task       |  [RQCQ](#RQCQ), [SC](#SC), [DDQC](#DDQC), [GSOQ](#GSOQ), [GNQT](#GNQT), [Grover](#Grover), [RNG](#RNG), [GSHJ](#GSHJ), [CHJS](#CHJS), [AQQD](#AQQD), [CPL](#CPL), [TRU](#TRU), [AGC](#AGC), [GSA](#GSA), [PTA](#PTA)| <br>
