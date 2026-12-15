@@ -144,7 +144,7 @@
         "index_terms": ["quimb", "simulators"],
         "categories": ["braket", "simulators"],
         "location": "examples/braket_features/Implementing_a_Custom_Local_Simulator_with_quimb.ipynb",
-        "content": "  Implement a quimb tensor-network backend for the Braket LocalSimulator, then run a circuit to compute exact results and sample measurement outcomes."
+        "content": "  Implement a quimb tensor-network backend for the Braket LocalSimulator, verify exact results for a Bell circuit, and sample a 40-qubit GHZ circuit."
     },
 
     "Simulating noise on Amazon Braket": {

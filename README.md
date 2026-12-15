@@ -95,7 +95,7 @@ Welcome to the primary repository for Amazon Braket examples and tutorials. Lear
 
 -  [**Implementing a custom local simulator with quimb**](examples/braket_features/Implementing_a_Custom_Local_Simulator_with_quimb.ipynb) [(CLS)](#index_CLS)<a name="CLS"></a>
 
-  Implement a quimb tensor-network backend for the Braket LocalSimulator, then run a circuit to compute exact results and sample measurement outcomes.
+  Implement a quimb tensor-network backend for the Braket LocalSimulator, verify exact results for a Bell circuit, and sample a 40-qubit GHZ circuit.
 
 -  [**Getting started with Amazon Braket program sets**](examples/braket_features/program_sets/01_Getting_started_with_program_sets.ipynb) [(GSPrS)](#index_GSPrS)<a name="GSPrS"></a>
 
@@ -178,7 +178,7 @@ Welcome to the primary repository for Amazon Braket examples and tutorials. Lear
 
 -  [**Implementing a custom local simulator with quimb**](examples/braket_features/Implementing_a_Custom_Local_Simulator_with_quimb.ipynb) [(CLS)](#index_CLS)
 
-  Implement a quimb tensor-network backend for the Braket LocalSimulator, then run a circuit to compute exact results and sample measurement outcomes.
+  Implement a quimb tensor-network backend for the Braket LocalSimulator, verify exact results for a Bell circuit, and sample a 40-qubit GHZ circuit.
 
 -  [**Running on Local Simulator**](examples/analog_hamiltonian_simulation/05_Running_Analog_Hamiltonian_Simulation_with_local_simulator.ipynb) [(RLS)](#index_RLS)<a name="RLS"></a>
 
