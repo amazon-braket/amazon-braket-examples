@@ -111,6 +111,13 @@
         "location": "examples/advanced_circuits_algorithms/Simons_Algorithm/Simons_Algorithm.ipynb",
         "content": "  This tutorial provides a detailed implementation of Simon\u2019s algorithm, which shows the first example of an exponential speedup over the best known classical algorithm by using a quantum computer to solve a particular problem. Originally published in 1994, Simon\u2019s algorithm was a precursor to Shor\u2019s well-known factoring algorithm, and it served as inspiration for many of the seminal works in quantum computation that followed."
     },
+    "Shared-address ANF QROM and carry-save arithmetic": {
+        "index_abbrv": "QROM",
+        "index_terms": ["qrom", "wallace tree", "arithmetic", "subroutine", "local simulator"],
+        "categories": ["advanced"],
+        "location": "examples/advanced_circuits_algorithms/Shared_Address_QROM_and_Wallace_Arithmetic/Shared_Address_QROM_and_Wallace_Arithmetic.ipynb",
+        "content": "  This tutorial demonstrates clean-ancilla GF(2) algebraic normal form (ANF) shared-address QROM and logarithmic-depth Wallace carry-save trees using the Amazon Braket SDK. You will learn how to evaluate parallel heterogeneous lookup tables with zero leaked ancillas, build exact n - popcount(n) CCNot popcount and multi-operand adders, and compose QROM into carry-save arithmetic while reusing uncomputed ancilla qubits."
+    },
     "Quantum Approximate Optimization Algorithm": {
         "index_abbrv": "QAOA",
         "index_terms" : [], 

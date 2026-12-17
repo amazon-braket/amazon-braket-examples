@@ -134,6 +134,10 @@ Welcome to the primary repository for Amazon Braket examples and tutorials. Lear
 
   This tutorial provides a detailed implementation of Simon’s algorithm, which shows the first example of an exponential speedup over the best known classical algorithm by using a quantum computer to solve a particular problem. Originally published in 1994, Simon’s algorithm was a precursor to Shor’s well-known factoring algorithm, and it served as inspiration for many of the seminal works in quantum computation that followed.
 
+-  [**Shared-address ANF QROM and carry-save arithmetic**](examples/advanced_circuits_algorithms/Shared_Address_QROM_and_Wallace_Arithmetic/Shared_Address_QROM_and_Wallace_Arithmetic.ipynb) [(QROM)](#index_QROM)<a name="QROM"></a>
+
+  This tutorial demonstrates clean-ancilla GF(2) algebraic normal form (ANF) shared-address QROM and logarithmic-depth Wallace carry-save trees using the Amazon Braket SDK. You will learn how to evaluate parallel heterogeneous lookup tables with zero leaked ancillas, build exact n - popcount(n) CCNot popcount and multi-operand adders, and compose QROM into carry-save arithmetic while reusing uncomputed ancilla qubits.
+
 
 ---
 
@@ -609,6 +613,7 @@ Welcome to the primary repository for Amazon Braket examples and tutorials. Lear
  | ahs        |  [NQD](#NQD)<a name="index_NQD"></a>, [GSAHS](#GSAHS)<a name="index_GSAHS"></a>, [GSA](#GSA)<a name="index_GSA"></a>, [OPRS](#OPRS)<a name="index_OPRS"></a>, [PTA](#PTA)<a name="index_PTA"></a>, [MIS](#MIS)<a name="index_MIS"></a>, [RLS](#RLS)<a name="index_RLS"></a>, [SPL](#SPL)<a name="index_SPL"></a>, [SLGRA](#SLGRA)<a name="index_SLGRA"></a>, [MWIS](#MWIS)<a name="index_MWIS"></a>| <br>
  | alice      |  [SC](#SC)<a name="index_SC"></a>, [DCC](#DCC)<a name="index_DCC"></a>| <br>
  | allocation |  [AQQD](#AQQD)<a name="index_AQQD"></a>| <br>
+ | arithmetic |  [QROM](#QROM)<a name="index_QROM"></a>| <br>
  | arn        |  [GSHJ](#GSHJ)<a name="index_GSHJ"></a>| <br>
  | atoms      |  [NQD](#NQD), [GSAHS](#GSAHS), [GSA](#GSA), [OPRS](#OPRS), [PTA](#PTA), [MIS](#MIS), [SPL](#SPL), [SLGRA](#SLGRA), [MWIS](#MWIS)| <br>
  | barrier    |  [Barrier](#Barrier)<a name="index_Barrier"></a>| <br>
@@ -641,7 +646,7 @@ Welcome to the primary repository for Amazon Braket examples and tutorials. Lear
  | iqm        |  [RQCQ](#RQCQ), [VC](#VC), [Barrier](#Barrier), [Grover](#Grover), [IQMNG](#IQMNG), [GSDCI](#GSDCI)<a name="index_GSDCI"></a>, [DCC](#DCC), [HNDC](#HNDC), [OQSDC](#OQSDC)<a name="index_OQSDC"></a>| <br>
  | job        |  [RQCQ](#RQCQ), [GSHJ](#GSHJ), [QMLHJ](#QMLHJ), [QHJP](#QHJP), [BYOC](#BYOC), [ESHJ](#ESHJ), [PTQML](#PTQML), [QNES](#QNES), [RJNHJ](#RJNHJ), [CHJS](#CHJS), [CPL](#CPL), [GOQ](#GOQ), [HGV](#HGV), [HCQJ](#HCQJ), [SQPG](#SQPG), [PSG](#PSG), [DSVSG](#DSVSG), [IntroSL](#IntroSL), [OvQBP](#OvQBP)<a name="index_OvQBP"></a>, [HJQis](#HJQis)| <br>
  | kraus      |  [GSOQ](#GSOQ), [SN](#SN)<a name="index_SN"></a>, [SNCP](#SNCP)<a name="index_SNCP"></a>| <br>
- | local simulator |  [RQCS](#RQCS)<a name="index_RQCS"></a>, [ESHJ](#ESHJ), [CGPPL](#CGPPL)<a name="index_CGPPL"></a>, [RLS](#RLS), [SPL](#SPL)| <br>
+ | local simulator |  [RQCS](#RQCS)<a name="index_RQCS"></a>, [ESHJ](#ESHJ), [CGPPL](#CGPPL)<a name="index_CGPPL"></a>, [RLS](#RLS), [SPL](#SPL), [QROM](#QROM)| <br>
  | mitiq      |  [GSm](#GSm), [REMm](#REMm), [ZNEm](#ZNEm), [TPS](#TPS), [EMWm](#EMWm)| <br>
  | model      |  [VQETFIM](#VQETFIM)| <br>
  | moments    |  [DDQC](#DDQC)| <br>
@@ -664,6 +669,7 @@ Welcome to the primary repository for Amazon Braket examples and tutorials. Lear
  | qiskit     |  [Qis](#Qis)<a name="index_Qis"></a>, [DCQis](#DCQis)<a name="index_DCQis"></a>, [EmuQis](#EmuQis), [GSm](#GSm), [ZNEm](#ZNEm), [AQEMW](#AQEMW), [CBQBP](#CBQBP), [OvQBP](#OvQBP), [VQEQBP](#VQEQBP)<a name="index_VQEQBP"></a>, [HJQis](#HJQis), [MEOQis](#MEOQis), [NGPQis](#NGPQis), [TQCBr](#TQCBr), [BNPQis](#BNPQis)| <br>
  | qml        |  [QMLHJ](#QMLHJ)| <br>
  | qpe        |  [QPE](#QPE)<a name="index_QPE"></a>| <br>
+ | qrom       |  [QROM](#QROM)| <br>
  | rem        |  [EMWm](#EMWm), [AQEMW](#AQEMW)| <br>
  | reset      |  [GSDCI](#GSDCI), [DCC](#DCC), [HNDC](#HNDC)| <br>
  | result type |  [AGRT](#AGRT)| <br>
@@ -675,7 +681,7 @@ Welcome to the primary repository for Amazon Braket examples and tutorials. Lear
  | shots      |  [GSPrS](#GSPrS)| <br>
  | simons     |  [Simon](#Simon)<a name="index_Simon"></a>| <br>
  | simulators |  [RQCS](#RQCS), [AOQLS](#AOQLS), [SN](#SN)| <br>
- | subroutine |  [Grover](#Grover), [QAA](#QAA), [QFT](#QFT), [QPE](#QPE), [AOQLS](#AOQLS), [IonNG](#IonNG)| <br>
+ | subroutine |  [Grover](#Grover), [QAA](#QAA), [QFT](#QFT), [QPE](#QPE), [AOQLS](#AOQLS), [IonNG](#IonNG), [QROM](#QROM)| <br>
  | superdense |  [SC](#SC)| <br>
  | task       |  [RQCQ](#RQCQ), [SC](#SC), [DDQC](#DDQC), [GSOQ](#GSOQ), [GNQT](#GNQT), [Grover](#Grover), [RNG](#RNG), [GSHJ](#GSHJ), [CHJS](#CHJS), [AQQD](#AQQD), [CPL](#CPL), [TRU](#TRU), [AGC](#AGC), [GSA](#GSA), [PTA](#PTA)| <br>
  | teleportation |  [SC](#SC), [DCC](#DCC)| <br>
@@ -684,6 +690,7 @@ Welcome to the primary repository for Amazon Braket examples and tutorials. Lear
  | variational |  [VQEQBP](#VQEQBP)| <br>
  | verbatim   |  [GSOQ](#GSOQ), [VC](#VC), [IQMNG](#IQMNG), [HNDC](#HNDC), [LEmu](#LEmu), [EmuQis](#EmuQis), [GSm](#GSm), [AQEMW](#AQEMW), [NGPQis](#NGPQis)| <br>
  | vqe        |  [VQEChem](#VQEChem), [VQETFIM](#VQETFIM), [HGV](#HGV), [AGC](#AGC), [Qis](#Qis), [VQEQBP](#VQEQBP), [HJQis](#HJQis)| <br>
+ | wallace tree |  [QROM](#QROM)| <br>
  | zne        |  [EMWm](#EMWm), [AQEMW](#AQEMW)| <br>
 
 ---
