@@ -139,6 +139,13 @@
         "location": "examples/braket_features/Simulating_Advanced_OpenQASM_Programs_with_the_Local_Simulator.ipynb",
         "content": "  This notebook serves as a reference of OpenQASM features supported by Braket with the LocalSimulator."
     },
+    "Implementing a custom local simulator with quimb": {
+        "index_abbrv": "CLS",
+        "index_terms": ["quimb", "simulators"],
+        "categories": ["braket", "simulators"],
+        "location": "examples/braket_features/Implementing_a_Custom_Local_Simulator_with_quimb.ipynb",
+        "content": "  Implement a quimb tensor-network backend for the Braket LocalSimulator, verify exact results for a Bell circuit, and sample a 40-qubit GHZ circuit."
+    },
 
     "Simulating noise on Amazon Braket": {
         "index_abbrv": "SN",
