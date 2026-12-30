@@ -1,1 +1,1 @@
-mcp-proxy-for-aws==2.0.1
+mcp-proxy-for-aws==2.0.3
